@@ -317,6 +317,37 @@
       margin-top: 2px;
     }
 
+    /* 意見調查表跳轉按鈕 */
+    .survey-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .survey-link-btn:active {
+      transform: scale(0.98);
+    }
+
+    .survey-ci {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .survey-jx {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25);
+    }
+
     /* 行李規則 */
     .bag-grid {
       display: grid;
@@ -778,6 +809,34 @@
           <div class="shuttle-time">04:30｜新竹廠辦</div>
           <div class="shuttle-addr">新竹縣寶山鄉大崎一路 120 巷 6 號</div>
         </div>
+      </div>
+
+      <!-- 團體旅遊意見調查表（航班集合最下方） -->
+      <div class="card">
+        <div class="card-title">📝 團體旅遊意見調查表</div>
+        <p style="font-size:15px; color:#475569; margin-bottom:6px;">
+          請依您搭乘的航班與領隊點選下方連結填寫問卷：
+        </p>
+
+        <a
+          class="survey-link-btn survey-ci"
+          href="https://richmond.surveycake.biz/s/r1GAd?ssn2=SPK05261218S&ssn48=%E5%86%B7%E5%AE%B6%E6%85%B6"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>✈️ 華航團問卷（領隊1-冷家慶）</span>
+          <span>前往填寫 ➔</span>
+        </a>
+
+        <a
+          class="survey-link-btn survey-jx"
+          href="https://richmond.surveycake.biz/s/r1GAd?ssn2=SPK05261218S&ssn48=%E7%8E%8B%E6%AF%85%E5%B1%95"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>⭐ 星宇團問卷（領隊-王毅展）</span>
+          <span>前往填寫 ➔</span>
+        </a>
       </div>
     </section>
 
