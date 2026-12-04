@@ -317,6 +317,33 @@
       margin-top: 2px;
     }
 
+    /* 服務窗口資訊 */
+    .contact-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 16px;
+      gap: 10px;
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-item:first-child {
+      padding-top: 0;
+    }
+
     /* 意見調查表跳轉按鈕 */
     .survey-link-btn {
       display: flex;
@@ -811,6 +838,22 @@
         </div>
       </div>
 
+      <!-- 服務窗口 -->
+      <div class="card">
+        <div class="card-title">📞 服務窗口</div>
+        <div style="margin-bottom:8px;"><span class="section-tag tag-green">山富旅遊</span></div>
+        <div class="contact-box">
+          <div class="contact-item">
+            <span class="info-label">王怡汝</span>
+            <span class="info-val">0981954553</span>
+          </div>
+          <div class="contact-item">
+            <span class="info-label">陳俊寧</span>
+            <span class="info-val">0916392426</span>
+          </div>
+        </div>
+      </div>
+
       <!-- 團體旅遊意見調查表（航班集合最下方） -->
       <div class="card">
         <div class="card-title">📝 團體旅遊意見調查表</div>
@@ -1033,7 +1076,7 @@
       <div class="card">
         <div class="card-title">🆘 實用資訊與緊急聯絡</div>
         <div class="info-row"><span class="info-label">日本時差</span><span class="info-val">比台灣快 1 小時</span></div>
-        <div class="info-row"><span class="info-label">入境快速通關</span><span class="info-val">建議出發前填寫 Visit Japan Web</span></div>
+        <div class="info-row"><span class="info-label">入境申報</span><span class="info-val">備妥護照、回程機票與住宿資料</span></div>
         <div class="info-row"><span class="info-label">緊急電話</span><span class="info-val">警察 110 ／ 救護火警 119</span></div>
         <div class="info-row"><span class="info-label">JNTO 24H中文熱線</span><span class="info-val">050-3816-2787</span></div>
       </div>
@@ -1127,7 +1170,7 @@
           <div class="step-badge">3</div>
           <div>
             <strong style="font-size:16px;">出境前完成海關確認</strong>
-            <p style="font-size:15px; color:#475569;">抵達新千歲機場時，預留時間於海關程序終端機或透過 Visit Japan Web 完成確認手續。</p>
+            <p style="font-size:15px; color:#475569;">抵達新千歲機場時，預留時間於機場海關終端機或依現場指示完成確認手續。</p>
           </div>
         </div>
         <div class="tax-step">
