@@ -609,7 +609,7 @@
 
     .chip-btn:active { background: #bae6fd; }
 
-    /* 退稅步驟 */
+    /* 退稅步驟與區塊 */
     .tax-step {
       display: flex;
       gap: 12px;
@@ -625,13 +625,39 @@
       color: #fff;
       font-weight: 900;
       font-size: 15px;
-      width: 30px;
+      min-width: 30px;
       height: 30px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .warn-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: #9f1239;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .loc-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .loc-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 4px;
     }
 
     /* 底部固定分頁選單 */
@@ -1126,69 +1152,113 @@
     <!-- 分頁 6：退稅流程 -->
     <section id="tab-tax" class="tab-page">
       <div class="card">
-        <div class="card-title">🛍️ 日本退稅新制（2026/11/1起實施）</div>
-        <div style="background:#ffe4e6; border-radius:12px; padding:12px; margin-bottom:12px; color:#9f1239; font-size:15.5px;">
-          <strong>⚠️ 重要制度變更：先含稅付款，離境再退稅！</strong><br />
-          自 2026 年 11 月 1 日起，日本改採<strong>「先付後退（Refund）」</strong>制度，購物當下先支付含稅全額，於出境時在機場完成海關確認後才退還消費稅。
-        </div>
+        <div class="card-title">🛍️ 日本退稅新制（2026/11/1 起實施）</div>
+        <p style="font-size:15.5px; color:#334155; margin-bottom:10px;">
+          日本自 2026 年 11 月 1 日起實施新的退稅制度，購物時需先支付含稅價格，出境時完成海關確認後，再依照選擇的方式領取退稅款。以下整理幾個重要步驟，請大家留意！
+        </p>
 
-        <div class="info-row">
-          <span class="info-label">退稅門檻（未稅）</span>
-          <span class="info-val">同一店同日滿 ¥5,000 以上</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">一般商品（10%稅）</span>
-          <span class="info-val">含稅需達 ¥5,500 以上</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">特定食品（8%稅）</span>
-          <span class="info-val">含稅需達 ¥5,400 以上</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">出境期限</span>
-          <span class="info-val">購買日起 90 天內須帶出日本</span>
-        </div>
-      </div>
+        <div style="margin:12px 0 8px;"><span class="section-tag tag-blue">🛍️ 一、購物退稅流程</span></div>
 
-      <div class="card">
-        <div class="card-title">📋 退稅簡單 4 步驟</div>
         <div class="tax-step">
           <div class="step-badge">1</div>
           <div>
-            <strong style="font-size:16px;">購物時出示護照</strong>
-            <p style="font-size:15px; color:#475569;">確認店家為退稅制度參與店鋪，結帳時主動出示<strong>護照正本</strong>。</p>
+            <strong style="font-size:16px;">結帳時出示護照</strong>
+            <p style="font-size:15px; color:#475569;">告知店員需要辦理退稅，並確認店家配合的退稅公司。</p>
           </div>
         </div>
+
         <div class="tax-step">
           <div class="step-badge">2</div>
           <div>
-            <strong style="font-size:16px;">支付含稅全額</strong>
-            <p style="font-size:15px; color:#475569;">先支付含稅價格，並依店家指示完成退稅登錄（保留收據與登錄資料）。</p>
+            <strong style="font-size:16px;">支付含稅價格</strong>
+            <p style="font-size:15px; color:#475569;">付款後記得領取購物單據，並保留上面的 QR Code。</p>
           </div>
         </div>
+
         <div class="tax-step">
           <div class="step-badge">3</div>
           <div>
-            <strong style="font-size:16px;">出境前完成海關確認</strong>
-            <p style="font-size:15px; color:#475569;">抵達新千歲機場時，預留時間於機場海關終端機或依現場指示完成確認手續。</p>
+            <strong style="font-size:16px;">不必急著現場註冊會員！</strong>
+            <p style="font-size:15px; color:#475569; margin-bottom:6px;">
+              <strong>⚠️ 特別提醒：</strong>團體旅遊購物時間有限，請先把握時間購物，不需要在店內花時間註冊退稅會員。如果店員要協助教學或引導註冊，可以先不用急著操作，等回飯店後再處理即可。
+            </p>
+            <ul class="rule-list" style="font-size:14.5px;">
+              <li>・<strong>現金退稅：</strong>依合作機台規定，部分平台不需要註冊。</li>
+              <li>・<strong>信用卡退稅：</strong>可以回台灣後，再依照退稅公司指示登錄資料及信用卡。</li>
+            </ul>
           </div>
         </div>
+
         <div class="tax-step">
           <div class="step-badge">4</div>
           <div>
-            <strong style="font-size:16px;">取得消費稅退款</strong>
-            <p style="font-size:15px; color:#475569;">海關確認完成後，由店家或退稅服務商退還消費稅（信用卡或指定方式）。</p>
+            <strong style="font-size:16px;">抵達機場先完成海關確認</strong>
+            <p style="font-size:15px; color:#475569;">請在行李托運前，先至退稅審核機台辦理資格確認，商品可能需要提供海關查驗。</p>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">💡 退稅貼心提醒</div>
+        <div class="card-title">💳 二、信用卡退稅</div>
         <ul class="rule-list">
-          <li>📦 <strong>取消特殊包裝規定：</strong>2026/11/1 起已取消一般商品與消耗品分類及特殊密封袋包裝規定。</li>
-          <li>💄 <strong>消耗品不可拆封使用：</strong>食品、飲料、藥妝、保養品等消耗性商品，在離開日本前<strong>不得拆封或食用</strong>，否則無法退稅。</li>
-          <li>✈️ <strong>隨身或托運：</strong>所有退稅商品皆須由旅客本人親自帶出日本境內（高單價精品海關可能查驗實物）。</li>
+          <li>・保留購物單據及 QR Code。</li>
+          <li>・回台灣後，掃描 QR Code 或依照退稅公司指示登錄資料。</li>
+          <li>・填寫信用卡資料。</li>
+          <li>・完成機場海關確認及平台登錄後，等待退款入帳。</li>
+          <li>・實際退款時間依各退稅公司規定為準。</li>
         </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💴 三、現金退稅</div>
+        <ul class="rule-list">
+          <li>・完成機場海關確認後。</li>
+          <li>・前往店家合作的現金退稅機台。</li>
+          <li>・依照機台指示操作，領取日圓現金。</li>
+        </ul>
+        <div class="warn-box">
+          ⚠️ 並非每台機器都支援所有退稅公司，請先確認店家使用的平台。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✈️ 四、新千歲機場退稅機台位置</div>
+        <p style="font-size:15px; font-weight:700; color:#334155; margin-bottom:8px;">國際線航廈 3F：</p>
+
+        <div class="loc-box">
+          <div class="loc-title">📍 退稅審核機台</div>
+          <div><strong>位置：</strong>安檢前・3F 出發口旁</div>
+          <div style="color:#0369a1; font-weight:700; margin-top:2px;">→ 先在這裡完成海關退稅資格確認。</div>
+        </div>
+
+        <div class="loc-box">
+          <div class="loc-title">📍 現金退稅機台 CASH JAPAN</div>
+          <div><strong>位置：</strong>安檢後・3F 69 號登機門旁</div>
+          <div style="color:#0369a1; font-weight:700; margin-top:2px;">→ 支援 J-TaxRefund、Global Blue、JPrefund。</div>
+        </div>
+
+        <div class="warn-box">
+          ⚠️ <strong>特別注意：</strong>退稅審核機台在安檢前，現金領取機台在安檢後，兩個位置不同，請不要跑錯！
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📌 五、重要提醒</div>
+        <ul class="rule-list">
+          <li>✔️ 購物時記得攜帶護照。</li>
+          <li>✔️ 保留購物明細及 QR Code。</li>
+          <li>✔️ 不必在店內花時間註冊會員，回飯店或回台灣再處理。</li>
+          <li>✔️ 商品需保留，以便海關查驗。</li>
+          <li>✔️ 請務必先完成海關確認，再托運行李。</li>
+          <li>✔️ 現金退稅需確認店家合作的機台及退稅公司。</li>
+          <li>✔️ 建議提早抵達機場，預留退稅及登機時間。</li>
+        </ul>
+        <p style="font-size:15.5px; font-weight:700; color:#0f172a; margin-top:10px;">
+          最重要的是：購物時間有限，先買好、逛好，不用急著在店內註冊！ 😊
+        </p>
+        <p style="font-size:15.5px; font-weight:700; color:#e11d48; margin-top:6px;">
+          祝大家購物愉快、旅途順心！❤️
+        </p>
       </div>
     </section>
   </div>
