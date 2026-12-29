@@ -42,7 +42,6 @@
       position: relative;
     }
 
-    /* 動態極光背景層 */
     .aurora-wrapper {
       position: fixed;
       inset: 0;
@@ -89,7 +88,6 @@
       100% { transform: translateX(-4%) translateY(-10px) rotate(-2deg) scale(0.98); }
     }
 
-    /* 遠景雪山剪影 */
     .mountain-bg {
       position: fixed;
       bottom: calc(var(--nav-height) - 8px);
@@ -101,7 +99,6 @@
       opacity: 0.38;
     }
 
-    /* 互動飄雪畫布 */
     #snowCanvas {
       position: fixed;
       inset: 0;
@@ -111,7 +108,6 @@
       pointer-events: none;
     }
 
-    /* 主容器 */
     .app-container {
       position: relative;
       z-index: 2;
@@ -120,7 +116,6 @@
       padding: 14px 14px 20px;
     }
 
-    /* 頂部橫幅 */
     .hero-header {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
       backdrop-filter: blur(12px);
@@ -160,7 +155,6 @@
       margin-top: 4px;
     }
 
-    /* 分頁區塊控制 */
     .tab-page {
       display: none;
       animation: fadeUp 0.28s ease-out;
@@ -175,7 +169,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 卡片樣式 */
     .card {
       background: var(--card-bg);
       backdrop-filter: blur(12px);
@@ -267,7 +260,6 @@
       margin-top: 2px;
     }
 
-    /* 行李規則 */
     .bag-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -312,7 +304,6 @@
 
     .rule-list li:last-child { border-bottom: none; }
 
-    /* 每日行程 */
     .day-header {
       display: flex;
       align-items: center;
@@ -366,7 +357,6 @@
     .meal-hotel-box div { margin-bottom: 4px; }
     .meal-hotel-box div:last-child { margin-bottom: 0; }
 
-    /* 注意事項與天氣 */
     .weather-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -411,7 +401,6 @@
       flex-shrink: 0;
     }
 
-    /* 匯率換算器 */
     .rate-control {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -452,9 +441,7 @@
       font-family: inherit;
     }
 
-    .calc-group {
-      margin-bottom: 14px;
-    }
+    .calc-group { margin-bottom: 14px; }
 
     .calc-label {
       font-size: 15px;
@@ -504,7 +491,6 @@
 
     .chip-btn:active { background: #bae6fd; }
 
-    /* 退稅步驟與區塊 */
     .tax-step {
       display: flex;
       gap: 12px;
@@ -513,6 +499,7 @@
       padding: 12px;
       margin-bottom: 10px;
       border: 1px solid #e2e8f0;
+      font-size: 15px;
     }
 
     .step-badge {
@@ -536,10 +523,9 @@
       padding: 11px 12px;
       color: #9f1239;
       font-size: 15px;
-      margin-top: 8px;
+      margin-top: 12px;
     }
 
-    /* 每日房號紀錄 */
     .room-row {
       display: flex;
       align-items: center;
@@ -551,21 +537,9 @@
 
     .room-row:last-child { border-bottom: none; }
 
-    .room-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .room-hotel {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .room-sub {
-      font-size: 13px;
-      color: #64748b;
-    }
+    .room-meta { min-width: 0; flex: 1; }
+    .room-hotel { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .room-sub { font-size: 13px; color: #64748b; }
 
     .room-input {
       width: 116px;
@@ -604,15 +578,8 @@
       font-family: inherit;
     }
 
-    .room-btn-copy {
-      background: #0284c7;
-      color: #ffffff;
-    }
-
-    .room-btn-clear {
-      background: #e2e8f0;
-      color: #334155;
-    }
+    .room-btn-copy { background: #0284c7; color: #ffffff; }
+    .room-btn-clear { background: #e2e8f0; color: #334155; }
 
     .room-status {
       font-size: 13px;
@@ -622,7 +589,6 @@
       min-height: 18px;
     }
 
-    /* 底部固定分頁選單 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -655,34 +621,14 @@
       transition: all 0.2s;
     }
 
-    .nav-icon {
-      font-size: 21px;
-      line-height: 1;
-      transition: transform 0.2s;
-    }
-
-    .nav-text {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      white-space: nowrap;
-    }
-
-    .nav-item.active {
-      color: #0284c7;
-    }
-
-    .nav-item.active .nav-icon {
-      transform: translateY(-2px) scale(1.12);
-    }
-
-    .nav-item.active .nav-text {
-      font-weight: 900;
-    }
+    .nav-icon { font-size: 21px; line-height: 1; transition: transform 0.2s; }
+    .nav-text { font-size: 11px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; }
+    .nav-item.active { color: #0284c7; }
+    .nav-item.active .nav-icon { transform: translateY(-2px) scale(1.12); }
+    .nav-item.active .nav-text { font-weight: 900; }
   </style>
 </head>
 <body>
-  <!-- 動態極光與雪山背景 -->
   <div class="aurora-wrapper">
     <div class="aurora-band aurora-1"></div>
     <div class="aurora-band aurora-2"></div>
@@ -694,18 +640,15 @@
     <path fill="#334155" d="M0,256L180,208C360,160,540,192,720,213.3C900,235,1080,171,1260,165.3C1350,162,1400,180,1440,192L1440,320L0,320Z"></path>
   </svg>
 
-  <!-- 互動飄雪畫布 -->
   <canvas id="snowCanvas"></canvas>
 
   <div class="app-container">
-    <!-- 頂部標題區 -->
     <header class="hero-header">
       <div class="company-badge">❄️ 恩帕斯科技 員工旅遊手冊</div>
       <h1 class="hero-title">雪戀北海道 5 日遊</h1>
       <p class="hero-sub">2027/1/8 (五) ～ 1/12 (二)｜星宇航空團</p>
     </header>
 
-    <!-- 分頁 1：航班集合資訊 -->
     <section id="tab-flight" class="tab-page active">
       <div class="card">
         <div class="card-title">⭐ 星宇航空團｜集合與領隊資訊</div>
@@ -745,7 +688,6 @@
         </div>
       </div>
 
-      <!-- 遊覽車接駁資訊 -->
       <div class="card">
         <div class="card-title">🚌 遊覽車接駁集合時間／地點</div>
         <p style="font-size:14.5px; color:#475569; margin-bottom:10px;">出發日 1/8 (五) 凌晨接駁車時間與上車地點：</p>
@@ -772,7 +714,6 @@
       </div>
     </section>
 
-    <!-- 分頁 2：行李打包 -->
     <section id="tab-baggage" class="tab-page">
       <div class="card">
         <div class="card-title">🧳 行李重量規定</div>
@@ -818,9 +759,7 @@
       </div>
     </section>
 
-    <!-- 分頁 3：每日行程 -->
     <section id="tab-itinerary" class="tab-page">
-      <!-- DAY 1 -->
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 1</span>
@@ -840,7 +779,6 @@
         </div>
       </div>
 
-      <!-- DAY 2 -->
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 2</span>
@@ -861,7 +799,6 @@
         </div>
       </div>
 
-      <!-- DAY 3 -->
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 3</span>
@@ -882,7 +819,6 @@
         </div>
       </div>
 
-      <!-- DAY 4 -->
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 4</span>
@@ -902,7 +838,6 @@
         </div>
       </div>
 
-      <!-- DAY 5 -->
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 5</span>
@@ -921,7 +856,6 @@
       </div>
     </section>
 
-    <!-- 分頁 4：日本旅遊注意事項 -->
     <section id="tab-notice" class="tab-page">
       <div class="card">
         <div class="card-title">🌡️ 1/8～1/12 冬季氣候參考與穿搭</div>
@@ -958,7 +892,6 @@
       </div>
     </section>
 
-    <!-- 分頁 5：匯率換算器 -->
     <section id="tab-currency" class="tab-page">
       <div class="card">
         <div class="card-title">💴 日圓 ⇄ 台幣 換算器</div>
@@ -989,12 +922,11 @@
       </div>
     </section>
 
-    <!-- 分頁 6：日本退稅須知 -->
     <section id="tab-tax" class="tab-page">
       <div class="card">
-        <div class="card-title">🧾 日本退稅新制（2026/11/1 起）</div>
+        <div class="card-title">🧾 日本退稅新制懶人包（2026/11/1 起）</div>
         <p style="font-size:15px; color:#334155; margin-bottom:10px;">
-          在同一間參與退稅制度的免稅店、同一天內未稅消費滿 <strong>¥5,000 以上</strong>可申請退稅：
+          購物時需先支付含稅價格，出境時完成海關確認後，再依選擇方式領取退稅款。同一間免稅店、同一天內未稅消費滿 <strong>¥5,000 以上</strong>可申請：
         </p>
         <div class="info-row">
           <span class="info-label">一般商品（稅率 10%）</span>
@@ -1005,22 +937,57 @@
           <span class="info-val">含稅需達 ¥5,400 以上</span>
         </div>
 
-        <div class="tax-step" style="margin-top:12px;">
+        <div style="margin:14px 0 8px;"><span class="section-tag tag-blue">🛍️ 一、購物退稅流程</span></div>
+        <div class="tax-step">
           <div class="step-badge">1</div>
-          <div><strong>購物時出示護照：</strong>確認店家為「退稅（Refund）」制度參與店舖。</div>
+          <div><strong>結帳時出示護照：</strong>告知店員需辦理退稅，並確認店家配合的退稅公司。</div>
         </div>
         <div class="tax-step">
           <div class="step-badge">2</div>
-          <div><strong>含稅付款與登錄：</strong>先含稅付款，並依店家指示完成退稅登錄。</div>
+          <div><strong>支付含稅價格：</strong>領取購物單據並保留上面的 QR Code。</div>
         </div>
         <div class="tax-step">
           <div class="step-badge">3</div>
-          <div><strong>出境前完成海關確認：</strong>購買日起 90 天內完成出境與海關確認（機場終端或 Visit Japan Web）。</div>
+          <div><strong>不必急著現場註冊會員：</strong>團體購物時間有限，先把握時間逛買，回飯店或回台灣再處理即可（現金退稅部分平台免註冊；信用卡退稅可回台後依指示登錄）。</div>
         </div>
         <div class="tax-step" style="margin-bottom:0;">
           <div class="step-badge">4</div>
-          <div><strong>取得退款：</strong>由店家或退稅服務商退還消費稅。</div>
+          <div><strong>抵達機場先完成海關確認：</strong>務必在<strong>托運行李前</strong>至退稅審核機台辦理資格確認，商品可能需要查驗。</div>
         </div>
+
+        <div style="margin:14px 0 8px;"><span class="section-tag tag-indigo">💳 二、信用卡退稅</span></div>
+        <ul class="rule-list" style="font-size:15px;">
+          <li>• 保留購物單據及 QR Code，回台灣後掃描或依退稅公司指示登錄資料與信用卡。</li>
+          <li>• 完成機場海關確認及平台登錄後等待入帳，實際退款時間依各退稅公司規定。</li>
+        </ul>
+
+        <div style="margin:14px 0 8px;"><span class="section-tag tag-amber">💴 三、現金退稅</span></div>
+        <ul class="rule-list" style="font-size:15px;">
+          <li>• 完成機場海關確認後，前往店家合作的現金退稅機台領取日圓現金。</li>
+          <li>• 並非每台機器都支援所有退稅公司，請先確認店家使用的平台。</li>
+        </ul>
+
+        <div style="margin:14px 0 8px;"><span class="section-tag tag-green">✈️ 四、新千歲機場退稅機台位置（國際線 3F）</span></div>
+        <div class="flight-box" style="margin-top:0;">
+          <div class="info-row">
+            <span class="info-label">退稅審核機台</span>
+            <span class="info-val">安檢前・3F 出發口旁</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">現金退稅 CASH JAPAN</span>
+            <span class="info-val">安檢後・3F 69 號登機門旁</span>
+          </div>
+          <p style="font-size:13.5px; color:#475569; margin-top:6px;">
+            支援 J-TaxRefund、Global Blue、JPrefund。<strong>審核在安檢前、領現在安檢後</strong>，請勿跑錯。
+          </p>
+        </div>
+
+        <div style="margin:14px 0 8px;"><span class="section-tag tag-pink">📌 五、重要提醒</span></div>
+        <ul class="rule-list" style="font-size:15px;">
+          <li>✔️ 隨身攜帶護照、保留購物明細與 QR Code，且商品需保留供海關查驗。</li>
+          <li>✔️ 購買日起 90 天內須完成出境與海關確認（可搭配機場終端或 Visit Japan Web）。</li>
+          <li>✔️ 先完成海關確認再托運行李，並提早抵達機場預留退稅與登機時間。</li>
+        </ul>
 
         <div class="warn-box">
           <strong>⚠️ 制度重點提醒：</strong>自 2026/11/1 起已取消「一般商品／消耗品」分類與特殊包裝規定，但食品、飲料、化妝品等在日本期間<strong>不得拆封使用或食用</strong>；黃金、白金等貴金屬地金不適用退稅。
@@ -1028,7 +995,6 @@
       </div>
     </section>
 
-    <!-- 分頁 7：每日房號紀錄 -->
     <section id="tab-rooms" class="tab-page">
       <div class="card">
         <div class="card-title">🛏️ 每日房號紀錄（自動儲存）</div>
@@ -1077,7 +1043,6 @@
     </section>
   </div>
 
-  <!-- 底部固定分頁選單 -->
   <nav class="bottom-nav" aria-label="主導覽">
     <button class="nav-item active" onclick="switchTab('flight', this)">
       <span class="nav-icon">✈️</span>
@@ -1155,7 +1120,6 @@
       jpyEl.value = Math.round(twd / getRate());
     }
 
-    // 每日房號本機儲存
     const ROOM_STORAGE_KEY = 'enpass_hokkaido_rooms_jx_0108';
     const ROOM_LABELS = [
       ['day1', 'DAY 1 (1/8) 登別石水亭溫泉飯店'],
@@ -1213,7 +1177,6 @@
 
     loadRooms();
 
-    // 飄雪特效
     const canvas = document.getElementById('snowCanvas');
     const ctx = canvas.getContext('2d');
     let flakes = [];
