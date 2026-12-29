@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>恩帕斯科技｜雪戀北海道5日旅遊手冊</title>
+  <title>恩帕斯科技｜雪戀北海道5日旅遊手冊（星宇團）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -303,6 +303,58 @@
     }
 
     .rule-list li:last-child { border-bottom: none; }
+
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 15.5px;
+      cursor: pointer;
+    }
+
+    .pack-item:last-child { border-bottom: none; }
+
+    .pack-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #0284c7;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pack-item.checked .pack-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .pack-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pack-progress {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .pack-reset-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+    }
 
     .day-header {
       display: flex;
@@ -729,24 +781,30 @@
             <div style="font-size:13.5px; color:#b45309; font-weight:700;">隨身攜帶上機</div>
           </div>
         </div>
+        <div class="pack-header-row">
+          <span id="packProgress" class="pack-progress">已勾選 0 / 12 項</span>
+          <button class="pack-reset-btn" type="button" onclick="resetPacking()">清除勾選</button>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-title">🎒 必須「手提隨身」物品（嚴禁托運）</div>
-        <ul class="rule-list">
-          <li>🔋 <strong>行動電源 &amp; 備用鋰電池：</strong>必須隨身攜帶，需有清楚標示「Wh（瓦時）」（如 100Wh 以下），且<strong>搭機全程不可使用</strong>。</li>
-          <li>📱 <strong>電子產品：</strong>手機、電風扇、相機、筆電、平板。</li>
-          <li>🔥 <strong>打火機：</strong>每人限隨身攜帶 1 個。</li>
-          <li>🛂 <strong>重要證件財物：</strong>護照正本、現金、信用卡、個人隨身藥品。</li>
-        </ul>
+        <div class="card-title">🎒 手提隨身物品清單（嚴禁托運）</div>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="passport" /><span class="pack-text"><strong>護照正本</strong>（隨身攜帶）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="cash" /><span class="pack-text"><strong>現金／信用卡</strong>與個人隨身藥品</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="powerbank" /><span class="pack-text"><strong>行動電源 &amp; 備用鋰電池</strong>（須標示 Wh，搭機全程不可使用）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="electronics" /><span class="pack-text"><strong>電子產品</strong>（手機、電風扇、相機、筆電、平板）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="lighter" /><span class="pack-text"><strong>打火機</strong>（每人限隨身 1 個）</span></label>
       </div>
 
       <div class="card">
-        <div class="card-title">📦 必須「放置托運」物品（不可手提）</div>
-        <ul class="rule-list">
-          <li>🧴 <strong>超過 100ml 液體：</strong>化妝水、乳液、髮膠、防曬噴霧、保溫瓶內水份、膠狀食品。</li>
-          <li>✂️ <strong>刀類與尖銳物品：</strong>刀具、剪刀、指甲剪、修眉刀及尖銳工具類。</li>
-        </ul>
+        <div class="card-title">📦 托運行李清單（不可手提）</div>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="coat" /><span class="pack-text"><strong>洋蔥式穿搭衣物</strong>（發熱衣、刷毛／毛衣、防風防水外套）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="shoes" /><span class="pack-text"><strong>防水防滑保暖鞋靴</strong>與厚襪</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="accessories" /><span class="pack-text"><strong>防寒配件</strong>（毛帽、手套、圍巾、暖暖包）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="liquids" /><span class="pack-text"><strong>超過 100ml 液體</strong>（化妝水、乳液、髮膠、防曬噴霧、膠狀食品）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="sharp" /><span class="pack-text"><strong>刀類與尖銳物品</strong>（刀具、剪刀、指甲剪、修眉刀）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="amenities" /><span class="pack-text"><strong>環保備品</strong>（牙刷、牙膏、梳子、溫泉用防水貼布）</span></label>
+        <label class="pack-item"><input class="pack-checkbox" type="checkbox" data-pack="plug" /><span class="pack-text"><strong>充電線與轉接頭</strong>（日本 100V／50Hz，A 型雙扁腳）</span></label>
       </div>
 
       <div class="card">
@@ -883,7 +941,7 @@
       <div class="card">
         <div class="card-title">📌 日本旅遊實用提醒</div>
         <div class="notice-item"><span class="notice-num">1</span><div><strong>現金申報：</strong>攜帶現金或支付工具合計超過日圓 100 萬元，須向日本海關申報。</div></div>
-        <div class="notice-item"><span class="notice-num">2</span><div><strong>旅遊文件：</strong>備妥護照、回程機票、住宿資料與行程，建議事先填寫 Visit Japan Web。</div></div>
+        <div class="notice-item"><span class="notice-num">2</span><div><strong>旅遊文件：</strong>備妥護照、個人證件，妥善保管金錢。</div></div>
         <div class="notice-item"><span class="notice-num">3</span><div><strong>環保備品：</strong>部分飯店不主動提供一次性備品，建議自備牙刷、牙膏、梳子及個人用品。</div></div>
         <div class="notice-item"><span class="notice-num">4</span><div><strong>電壓與插座：</strong>日本電壓 100V、北海道使用 50Hz，插座多為 A 型雙扁腳。</div></div>
         <div class="notice-item"><span class="notice-num">5</span><div><strong>時差：</strong>日本比台灣快 1 小時。</div></div>
@@ -1119,6 +1177,48 @@
       }
       jpyEl.value = Math.round(twd / getRate());
     }
+
+    const PACK_STORAGE_KEY = 'enpass_hokkaido_pack_jx_0108';
+
+    function updatePackProgress() {
+      const boxes = [...document.querySelectorAll('.pack-checkbox')];
+      const checkedCount = boxes.filter((b) => b.checked).length;
+      const el = document.getElementById('packProgress');
+      if (el) el.textContent = `已勾選 ${checkedCount} / ${boxes.length} 項`;
+      boxes.forEach((b) => b.closest('.pack-item')?.classList.toggle('checked', b.checked));
+    }
+
+    function savePacking() {
+      const state = {};
+      document.querySelectorAll('.pack-checkbox').forEach((b) => {
+        state[b.dataset.pack] = b.checked;
+      });
+      try {
+        localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+      updatePackProgress();
+    }
+
+    function loadPacking() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || '{}');
+        document.querySelectorAll('.pack-checkbox').forEach((b) => {
+          b.checked = Boolean(saved[b.dataset.pack]);
+          b.addEventListener('change', savePacking);
+        });
+      } catch (_) {}
+      updatePackProgress();
+    }
+
+    function resetPacking() {
+      document.querySelectorAll('.pack-checkbox').forEach((b) => (b.checked = false));
+      try {
+        localStorage.removeItem(PACK_STORAGE_KEY);
+      } catch (_) {}
+      updatePackProgress();
+    }
+
+    loadPacking();
 
     const ROOM_STORAGE_KEY = 'enpass_hokkaido_rooms_jx_0108';
     const ROOM_LABELS = [
