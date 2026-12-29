@@ -539,6 +539,89 @@
       margin-top: 8px;
     }
 
+    /* 每日房號紀錄 */
+    .room-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .room-row:last-child { border-bottom: none; }
+
+    .room-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .room-hotel {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .room-sub {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .room-input {
+      width: 116px;
+      padding: 8px 10px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .room-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .room-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .room-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .room-btn-copy {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .room-btn-clear {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .room-status {
+      font-size: 13px;
+      color: #059669;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
     /* 底部固定分頁選單 */
     .bottom-nav {
       position: fixed;
@@ -551,7 +634,7 @@
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(203, 213, 225, 0.8);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       z-index: 50;
       box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
       padding-bottom: env(safe-area-inset-bottom);
@@ -573,13 +656,13 @@
     }
 
     .nav-icon {
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1;
       transition: transform 0.2s;
     }
 
     .nav-text {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: -0.3px;
       white-space: nowrap;
@@ -944,6 +1027,54 @@
         </div>
       </div>
     </section>
+
+    <!-- 分頁 7：每日房號紀錄 -->
+    <section id="tab-rooms" class="tab-page">
+      <div class="card">
+        <div class="card-title">🛏️ 每日房號紀錄（自動儲存）</div>
+        <p style="font-size:14.5px; color:#475569; margin-bottom:10px;">
+          入住後可自行填寫房號，資料會保存在這台手機的瀏覽器中。
+        </p>
+
+        <div class="room-row">
+          <div class="room-meta">
+            <div class="room-hotel">DAY 1｜登別石水亭溫泉飯店</div>
+            <div class="room-sub">2027/1/8 (五)</div>
+          </div>
+          <input class="room-input" data-day="day1" type="text" placeholder="例：812" />
+        </div>
+
+        <div class="room-row">
+          <div class="room-meta">
+            <div class="room-hotel">DAY 2｜湯之川觀光溫泉飯店</div>
+            <div class="room-sub">2027/1/9 (六)</div>
+          </div>
+          <input class="room-input" data-day="day2" type="text" placeholder="例：506" />
+        </div>
+
+        <div class="room-row">
+          <div class="room-meta">
+            <div class="room-hotel">DAY 3｜洞爺觀光溫泉景飯店</div>
+            <div class="room-sub">2027/1/10 (日)</div>
+          </div>
+          <input class="room-input" data-day="day3" type="text" placeholder="例：1024" />
+        </div>
+
+        <div class="room-row">
+          <div class="room-meta">
+            <div class="room-hotel">DAY 4｜札幌 SMILE 微笑飯店</div>
+            <div class="room-sub">2027/1/11 (一)</div>
+          </div>
+          <input class="room-input" data-day="day4" type="text" placeholder="例：715" />
+        </div>
+
+        <div class="room-actions">
+          <button class="room-btn room-btn-copy" type="button" onclick="copyRooms()">📋 複製房號清單</button>
+          <button class="room-btn room-btn-clear" type="button" onclick="clearRooms()">🗑️ 清除全部</button>
+        </div>
+        <div id="roomStatus" class="room-status"></div>
+      </div>
+    </section>
   </div>
 
   <!-- 底部固定分頁選單 -->
@@ -971,6 +1102,10 @@
     <button class="nav-item" onclick="switchTab('tax', this)">
       <span class="nav-icon">🧾</span>
       <span class="nav-text">退稅須知</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('rooms', this)">
+      <span class="nav-icon">🛏️</span>
+      <span class="nav-text">房號紀錄</span>
     </button>
   </nav>
 
@@ -1019,6 +1154,64 @@
       }
       jpyEl.value = Math.round(twd / getRate());
     }
+
+    // 每日房號本機儲存
+    const ROOM_STORAGE_KEY = 'enpass_hokkaido_rooms_jx_0108';
+    const ROOM_LABELS = [
+      ['day1', 'DAY 1 (1/8) 登別石水亭溫泉飯店'],
+      ['day2', 'DAY 2 (1/9) 湯之川觀光溫泉飯店'],
+      ['day3', 'DAY 3 (1/10) 洞爺觀光溫泉景飯店'],
+      ['day4', 'DAY 4 (1/11) 札幌 SMILE 微笑飯店'],
+    ];
+
+    function setRoomStatus(msg) {
+      const el = document.getElementById('roomStatus');
+      if (el) el.textContent = msg;
+    }
+
+    function loadRooms() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ROOM_STORAGE_KEY) || '{}');
+        document.querySelectorAll('.room-input').forEach((input) => {
+          const key = input.dataset.day;
+          if (saved[key]) input.value = saved[key];
+          input.addEventListener('input', saveRooms);
+        });
+      } catch (_) {}
+    }
+
+    function saveRooms() {
+      const data = {};
+      document.querySelectorAll('.room-input').forEach((input) => {
+        data[input.dataset.day] = input.value.trim();
+      });
+      try {
+        localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify(data));
+        setRoomStatus('已自動儲存');
+      } catch (_) {
+        setRoomStatus('無法寫入本機儲存空間');
+      }
+    }
+
+    function copyRooms() {
+      const map = {};
+      document.querySelectorAll('.room-input').forEach((input) => {
+        map[input.dataset.day] = input.value.trim() || '未填寫';
+      });
+      const text = ROOM_LABELS.map(([key, label]) => `${label}：${map[key]}`).join('\n');
+      navigator.clipboard?.writeText(text).then(
+        () => setRoomStatus('已複製房號清單'),
+        () => setRoomStatus('複製失敗，請手動選取')
+      );
+    }
+
+    function clearRooms() {
+      document.querySelectorAll('.room-input').forEach((input) => (input.value = ''));
+      localStorage.removeItem(ROOM_STORAGE_KEY);
+      setRoomStatus('已清除全部房號');
+    }
+
+    loadRooms();
 
     // 飄雪特效
     const canvas = document.getElementById('snowCanvas');
