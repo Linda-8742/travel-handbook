@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>錸恩帕斯科技｜雪戀北海道5日旅遊手冊</title>
+  <title>恩帕斯科技｜雪戀北海道5日旅遊手冊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -24,7 +24,7 @@
       --nav-height: 74px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -84,15 +84,9 @@
     }
 
     @keyframes auroraFlow {
-      0% {
-        transform: translateX(-8%) translateY(0) rotate(-4deg) scale(1);
-      }
-      50% {
-        transform: translateX(6%) translateY(14px) rotate(3deg) scale(1.06);
-      }
-      100% {
-        transform: translateX(-4%) translateY(-10px) rotate(-2deg) scale(0.98);
-      }
+      0% { transform: translateX(-8%) translateY(0) rotate(-4deg) scale(1); }
+      50% { transform: translateX(6%) translateY(14px) rotate(3deg) scale(1.06); }
+      100% { transform: translateX(-4%) translateY(-10px) rotate(-2deg) scale(0.98); }
     }
 
     /* 遠景雪山剪影 */
@@ -177,14 +171,8 @@
     }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* 卡片樣式 */
@@ -227,46 +215,6 @@
     .tag-amber { background: #fef3c7; color: #b45309; }
     .tag-green { background: #d1fae5; color: #047857; }
 
-    /* 航班切換按鈕 */
-    .airline-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .airline-btn {
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 12px 10px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-    }
-
-    .airline-btn span {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0.9;
-      margin-top: 2px;
-    }
-
-    .airline-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #38bdf8;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
-    }
-
-    .flight-panel { display: none; }
-    .flight-panel.active { display: block; }
-
     .info-row {
       display: flex;
       justify-content: space-between;
@@ -305,6 +253,8 @@
       margin-bottom: 10px;
     }
 
+    .shuttle-item:last-child { margin-bottom: 0; }
+
     .shuttle-time {
       font-size: 17px;
       font-weight: 800;
@@ -315,64 +265,6 @@
       font-size: 15px;
       color: #334155;
       margin-top: 2px;
-    }
-
-    /* 服務窗口資訊 */
-    .contact-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .contact-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 16px;
-      gap: 10px;
-    }
-
-    .contact-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .contact-item:first-child {
-      padding-top: 0;
-    }
-
-    /* 意見調查表跳轉按鈕 */
-    .survey-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 800;
-      margin-top: 10px;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .survey-link-btn:active {
-      transform: scale(0.98);
-    }
-
-    .survey-ci {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-    }
-
-    .survey-jx {
-      background: linear-gradient(135deg, #b45309, #d97706);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25);
     }
 
     /* 行李規則 */
@@ -461,6 +353,7 @@
     }
 
     .spot-desc p { margin-bottom: 8px; }
+    .spot-desc p:last-child { margin-bottom: 0; }
 
     .meal-hotel-box {
       background: #fffbeb;
@@ -476,7 +369,7 @@
     /* 注意事項與天氣 */
     .weather-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -646,22 +539,6 @@
       margin-top: 8px;
     }
 
-    .loc-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 15px;
-    }
-
-    .loc-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0369a1;
-      margin-bottom: 4px;
-    }
-
     /* 底部固定分頁選單 */
     .bottom-nav {
       position: fixed;
@@ -740,174 +617,75 @@
   <div class="app-container">
     <!-- 頂部標題區 -->
     <header class="hero-header">
-      <div class="company-badge">❄️ 錸恩帕斯科技 員工旅遊手冊</div>
+      <div class="company-badge">❄️ 恩帕斯科技 員工旅遊手冊</div>
       <h1 class="hero-title">雪戀北海道 5 日遊</h1>
-      <p class="hero-sub">2026/12/18 (五) ～ 12/22 (二)</p>
+      <p class="hero-sub">2027/1/8 (五) ～ 1/12 (二)｜星宇航空團</p>
     </header>
 
     <!-- 分頁 1：航班集合資訊 -->
     <section id="tab-flight" class="tab-page active">
-      <div class="airline-switch">
-        <button class="airline-btn active" onclick="switchAirline('ci', this)">
-          ✈️ 中華航空團
-          <span>桃園第二航廈 06:00</span>
-        </button>
-        <button class="airline-btn" onclick="switchAirline('jx', this)">
-          ⭐ 星宇航空團
-          <span>桃園第一航廈 06:35</span>
-        </button>
-      </div>
-
-      <!-- 華航團資訊 -->
-      <div id="panel-ci" class="flight-panel active">
-        <div class="card">
-          <div class="card-title">✈️ 華航團｜集合與領隊資訊</div>
-          <div class="info-row">
-            <span class="info-label">機場集合時間</span>
-            <span class="info-val" style="color:#e11d48;">2026/12/18 (五) 06:00</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">機場集合地點</span>
-            <span class="info-val">桃園機場 第二航廈</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">華航團領隊</span>
-            <span class="info-val">冷家慶</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">領隊聯絡電話</span>
-            <span class="info-val">0972-750-161</span>
-          </div>
-
-          <div class="flight-box">
-            <span class="section-tag tag-blue">去程 12/18 (五)｜中華航空 CI130</span>
-            <div class="flight-leg">
-              <div><strong>08:35</strong> 桃園機場</div>
-              <div>➔</div>
-              <div><strong>13:20</strong> 新千歲機場</div>
-            </div>
-          </div>
-
-          <div class="flight-box">
-            <span class="section-tag tag-indigo">回程 12/22 (二)｜中華航空 CI131</span>
-            <div class="flight-leg">
-              <div><strong>14:40</strong> 新千歲機場</div>
-              <div>➔</div>
-              <div><strong>18:15</strong> 桃園機場</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 星宇團資訊 -->
-      <div id="panel-jx" class="flight-panel">
-        <div class="card">
-          <div class="card-title">⭐ 星宇團｜集合與領隊資訊</div>
-          <div class="info-row">
-            <span class="info-label">機場集合時間</span>
-            <span class="info-val" style="color:#e11d48;">2026/12/18 (五) 06:35</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">機場集合地點</span>
-            <span class="info-val">桃園機場 第一航廈</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">星宇團領隊</span>
-            <span class="info-val">王毅展</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">領隊聯絡電話</span>
-            <span class="info-val">0989-887-376</span>
-          </div>
-
-          <div class="flight-box">
-            <span class="section-tag tag-amber">去程 12/18 (五)｜星宇航空 JX850</span>
-            <div class="flight-leg">
-              <div><strong>09:15</strong> 桃園機場</div>
-              <div>➔</div>
-              <div><strong>14:05</strong> 新千歲機場</div>
-            </div>
-          </div>
-
-          <div class="flight-box">
-            <span class="section-tag tag-indigo">回程 12/22 (二)｜星宇航空 JX851</span>
-            <div class="flight-leg">
-              <div><strong>15:20</strong> 新千歲機場</div>
-              <div>➔</div>
-              <div><strong>19:05</strong> 桃園機場</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 共同遊覽車接駁資訊 -->
       <div class="card">
-        <div class="card-title">🚌 遊覽車接駁集合（兩團相同）</div>
-        <p style="font-size:14.5px; color:#475569; margin-bottom:10px;">出發日 12/18 (五) 凌晨接駁車時間與上車地點：</p>
+        <div class="card-title">⭐ 星宇航空團｜集合與領隊資訊</div>
+        <div class="info-row">
+          <span class="info-label">機場集合時間</span>
+          <span class="info-val" style="color:#e11d48;">2027/1/8 (五) 06:45</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">機場集合地點</span>
+          <span class="info-val">桃園機場 第一航廈（7號團體櫃台）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">團體領隊</span>
+          <span class="info-val">黃藤芝</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">領隊聯絡電話</span>
+          <span class="info-val">0931-077-318</span>
+        </div>
+
+        <div class="flight-box">
+          <span class="section-tag tag-amber">去程 1/8 (五)｜星宇航空 JX850</span>
+          <div class="flight-leg">
+            <div><strong>09:15</strong> 桃園機場</div>
+            <div>➔</div>
+            <div><strong>14:05</strong> 北海道（新千歲）</div>
+          </div>
+        </div>
+
+        <div class="flight-box">
+          <span class="section-tag tag-indigo">回程 1/12 (二)｜星宇航空 JX851</span>
+          <div class="flight-leg">
+            <div><strong>15:20</strong> 北海道（新千歲）</div>
+            <div>➔</div>
+            <div><strong>19:05</strong> 桃園機場</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 遊覽車接駁資訊 -->
+      <div class="card">
+        <div class="card-title">🚌 遊覽車接駁集合時間／地點</div>
+        <p style="font-size:14.5px; color:#475569; margin-bottom:10px;">出發日 1/8 (五) 凌晨接駁車時間與上車地點：</p>
 
         <div style="margin-bottom:8px;"><span class="section-tag tag-pink">南部線</span></div>
         <div class="shuttle-item">
-          <div class="shuttle-time">01:30｜高雄廠辦</div>
+          <div class="shuttle-time">01:00｜高雄廠辦</div>
           <div class="shuttle-addr">高雄市大社區萬金路 385 巷 19 號（路口處）</div>
         </div>
         <div class="shuttle-item">
-          <div class="shuttle-time">02:10｜台南總公司</div>
+          <div class="shuttle-time">01:40｜台南總公司</div>
           <div class="shuttle-addr">台南市永康區王行里永科環路 50 號</div>
         </div>
 
         <div style="margin:12px 0 8px;"><span class="section-tag tag-blue">中北部線</span></div>
         <div class="shuttle-item">
-          <div class="shuttle-time">03:20｜台中后里廠辦</div>
+          <div class="shuttle-time">03:40｜台中后里廠辦</div>
           <div class="shuttle-addr">台中市后里區三豐路三段 501 號</div>
         </div>
         <div class="shuttle-item">
-          <div class="shuttle-time">04:30｜新竹廠辦</div>
+          <div class="shuttle-time">04:40｜新竹廠辦</div>
           <div class="shuttle-addr">新竹縣寶山鄉大崎一路 120 巷 6 號</div>
         </div>
-      </div>
-
-      <!-- 服務窗口 -->
-      <div class="card">
-        <div class="card-title">📞 服務窗口</div>
-        <div style="margin-bottom:8px;"><span class="section-tag tag-green">山富旅遊</span></div>
-        <div class="contact-box">
-          <div class="contact-item">
-            <span class="info-label">王怡汝</span>
-            <span class="info-val">0981954553</span>
-          </div>
-          <div class="contact-item">
-            <span class="info-label">陳俊寧</span>
-            <span class="info-val">0916392426</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 團體旅遊意見調查表（航班集合最下方） -->
-      <div class="card">
-        <div class="card-title">📝 團體旅遊意見調查表</div>
-        <p style="font-size:15px; color:#475569; margin-bottom:6px;">
-          請依您搭乘的航班與領隊點選下方連結填寫問卷：
-        </p>
-
-        <a
-          class="survey-link-btn survey-ci"
-          href="https://richmond.surveycake.biz/s/r1GAd?ssn2=SPK05261218S&ssn48=%E5%86%B7%E5%AE%B6%E6%85%B6"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>✈️ 華航團問卷（領隊1-冷家慶）</span>
-          <span>前往填寫 ➔</span>
-        </a>
-
-        <a
-          class="survey-link-btn survey-jx"
-          href="https://richmond.surveycake.biz/s/r1GAd?ssn2=SPK05261218S&ssn48=%E7%8E%8B%E6%AF%85%E5%B1%95"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>⭐ 星宇團問卷（領隊-王毅展）</span>
-          <span>前往填寫 ➔</span>
-        </a>
       </div>
     </section>
 
@@ -917,9 +695,9 @@
         <div class="card-title">🧳 行李重量規定</div>
         <div class="bag-grid">
           <div class="bag-box">
-            <div style="font-size:15px; font-weight:700;">免費托運行李</div>
+            <div style="font-size:15px; font-weight:700;">托運行李</div>
             <div class="bag-weight">1件 23kg</div>
-            <div style="font-size:13.5px; color:#0369a1; font-weight:700;">⚠️ 不可合併計重</div>
+            <div style="font-size:13.5px; color:#0369a1; font-weight:700;">每人 1 件上限</div>
           </div>
           <div class="bag-box carry">
             <div style="font-size:15px; font-weight:700;">手提隨身行李</div>
@@ -932,9 +710,9 @@
       <div class="card">
         <div class="card-title">🎒 必須「手提隨身」物品（嚴禁托運）</div>
         <ul class="rule-list">
-          <li>🔋 <strong>行動電源 &amp; 備用鋰電池：</strong>必須隨身攜帶，需有清楚標示「Wh（瓦時）」（如 100Wh 以下），且<strong>搭機全程禁止使用</strong>。</li>
-          <li>📱 <strong>電子產品：</strong>手機、相機、筆電、平板、充電式隨身電風扇。</li>
-          <li>🔥 <strong>打火機：</strong>每人限隨身攜帶 1 個（藍焰防風打火機禁止攜帶）。</li>
+          <li>🔋 <strong>行動電源 &amp; 備用鋰電池：</strong>必須隨身攜帶，需有清楚標示「Wh（瓦時）」（如 100Wh 以下），且<strong>搭機全程不可使用</strong>。</li>
+          <li>📱 <strong>電子產品：</strong>手機、電風扇、相機、筆電、平板。</li>
+          <li>🔥 <strong>打火機：</strong>每人限隨身攜帶 1 個。</li>
           <li>🛂 <strong>重要證件財物：</strong>護照正本、現金、信用卡、個人隨身藥品。</li>
         </ul>
       </div>
@@ -942,17 +720,16 @@
       <div class="card">
         <div class="card-title">📦 必須「放置托運」物品（不可手提）</div>
         <ul class="rule-list">
-          <li>🧴 <strong>超過 100ml 液體與噴霧：</strong>化妝水、乳液、髮膠、防曬噴霧、保溫瓶內水份、果凍、布丁、味噌等膠狀食品。</li>
-          <li>✂️ <strong>刀類與尖銳物品：</strong>剪刀、美工刀、指甲剪、修眉刀、摺疊傘（部分機場安檢要求托運）及工具類。</li>
-          <li>🦯 <strong>自拍棒 / 腳架：</strong>收合長度超過 60 公分者須托運。</li>
+          <li>🧴 <strong>超過 100ml 液體：</strong>化妝水、乳液、髮膠、防曬噴霧、保溫瓶內水份、膠狀食品。</li>
+          <li>✂️ <strong>刀類與尖銳物品：</strong>刀具、剪刀、指甲剪、修眉刀及尖銳工具類。</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-title">🚫 出入境嚴禁攜帶 &amp; 免稅額</div>
         <ul class="rule-list">
-          <li>🥩 <strong>嚴禁攜帶肉類與蔬果：</strong>含生鮮肉品、肉乾、香腸、含肉泡麵、新鮮水果、種子、花卉與植物。</li>
-          <li>🚬 <strong>電子菸規定：</strong>台灣嚴禁攜帶任何電子菸及加熱菸入境。</li>
+          <li>🥩 <strong>嚴禁攜帶肉類與蔬果：</strong>含生鮮肉品、肉製品、新鮮水果、種子、花卉與植物。</li>
+          <li>🚬 <strong>電子菸規定：</strong>嚴禁攜帶電子菸（含加熱菸等相關產品）；日本對含尼古丁產品亦有進口限制。</li>
           <li>🍷 <strong>個人免稅額度（須滿20歲）：</strong>紙菸 1 條（200 支）、酒類總量 1.5 公升。</li>
         </ul>
       </div>
@@ -964,10 +741,10 @@
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 1</span>
-          <span class="day-date">2026/12/18 (五)</span>
+          <span class="day-date">2027/1/8 (五)</span>
         </div>
         <div class="route-box">
-          桃園國際機場 ➔ 札幌新千歲空港 ➔ 支笏湖（日本第二深湖）➔ 登別溫泉鄉・極樂通商店街・閻魔王變臉秀
+          桃園國際機場 ➔ 札幌新千歲空港 ➔ 支笏湖（日本第二深湖）➔ 登別溫泉鄉・登別溫泉街（極樂通商店街）・極樂通閻魔王變臉秀
         </div>
         <div class="spot-desc">
           <p><strong>● 支笏湖：</strong>日本第二深火山口湖（最大水深約 360 公尺），冬季湖面不結冰，雪山倒映湛藍湖面。</p>
@@ -975,8 +752,8 @@
         </div>
         <div class="meal-hotel-box">
           <div>🍳 <strong>早餐：</strong>敬請自理｜🍱 <strong>午餐：</strong>機上精緻簡餐</div>
-          <div>🦀 <strong>晚餐：</strong>飯店螃蟹懷石料理 或 豪華總匯自助餐</div>
-          <div>🏨 <strong>住宿：</strong>登別石水亭溫泉飯店（TEL: 0143-84-2255）</div>
+          <div>🦀 <strong>晚餐：</strong>獨家飯店螃蟹懷石料理 或 飯店豪華總匯自助餐</div>
+          <div>🏨 <strong>住宿：</strong>登別石水亭溫泉飯店（北海道登別市登別溫泉町 203-1，TEL: 0143-84-2255）</div>
         </div>
       </div>
 
@@ -984,20 +761,20 @@
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 2</span>
-          <span class="day-date">2026/12/19 (六)</span>
+          <span class="day-date">2027/1/9 (六)</span>
         </div>
         <div class="route-box">
-          登別地獄谷 ➔ 尼克斯海洋公園（企鵝大遊行、海豚海獅秀）➔ 金森紅磚倉庫群・元町異人館街（函館夢幻嘉年華）➔ 函館百萬夜景 ➔ 湯之川溫泉
+          登別地獄谷 ➔ 尼克斯海洋公園（海豚海獅秀、企鵝散步、海底隧道）➔ 金森赤レンガ倉庫群自由散策（金森倉庫、八幡坂、天主教元町教會、元町異人館街・函館夢幻嘉年華）➔ 函館百萬夜景（含星空纜車或來回計程車）➔ 湯之川溫泉
         </div>
         <div class="spot-desc">
           <p><strong>● 登別地獄谷：</strong>直徑約 450 公尺火山爆裂口，終年白煙繚繞、溫泉熱氣蒸騰。</p>
-          <p><strong>● 尼克斯海洋公園：</strong>北歐城堡主題樂園，觀賞超人氣企鵝散步遊行與海底隧道。</p>
-          <p><strong>● 函館夜景：</strong>逛金森倉庫與浪漫燈飾，晚間搭乘星空纜車（或來回計程車）欣賞世界三大夜景。</p>
+          <p><strong>● 尼克斯海洋公園：</strong>北歐城堡主題樂園，觀賞企鵝大遊行、海豚海獅秀與海底隧道。</p>
+          <p><strong>● 函館夜景：</strong>逛金森倉庫與元町街區（函館夢幻嘉年華預定 2026/12/1–2027/2/28），晚間欣賞函館百萬夜景。</p>
         </div>
         <div class="meal-hotel-box">
-          <div>🍳 <strong>早餐：</strong>飯店內享用｜🍲 <strong>午餐：</strong>尼克斯壽喜燒鍋吃到飽</div>
-          <div>🍽️ <strong>晚餐：</strong>飯店豪華總匯自助餐 或 日式迎賓會席料理</div>
-          <div>🏨 <strong>住宿：</strong>湯之川觀光溫泉飯店（TEL: 0138-36-1000）</div>
+          <div>🍳 <strong>早餐：</strong>飯店內享用｜🍲 <strong>午餐：</strong>尼克斯內享用豐盛壽喜燒鍋無限吃到飽</div>
+          <div>🍽️ <strong>晚餐：</strong>飯店內豪華總匯自助餐 或 日式迎賓會席料理</div>
+          <div>🏨 <strong>住宿：</strong>湯之川觀光溫泉飯店（北海道函館市湯川町 2 丁目 4 番 20 号，TEL: 0138-36-1000）</div>
         </div>
       </div>
 
@@ -1005,22 +782,20 @@
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 3</span>
-          <span class="day-date">2026/12/20 (日)</span>
+          <span class="day-date">2027/1/10 (日)</span>
         </div>
         <div class="route-box">
-          函館朝市 ➔ 五稜郭城跡公園 ➔ 大小沼國定公園【三合一雪上活動或女子修道院】➔ 洞爺湖畔雕刻公園 ➔ 洞爺湖星空露天風呂・洞爺彩燈隧道
+          函館朝市 ➔ 日本第一座西洋式城堡・五稜郭城跡公園 ➔ 大、小沼國定公園【三合一雪上活動（未開放則改前往女子修道院）】➔ 洞爺湖畔雕刻公園 ➔ 洞爺湖・星空露天風呂（洞爺彩燈隧道）
         </div>
         <div class="spot-desc">
-          <p><strong>● 函館朝市 &amp; 五稜郭：</strong>感受熱鬧海鮮市場氛圍，走訪日本第一座西洋式星形城郭。</p>
-          <p><strong>● 大小沼國定公園：</strong>視雪量開放三合一雪上活動（未開放則改前往女子修道院）。</p>
-          <p><strong>● 洞爺湖：</strong>散步湖畔雕刻公園，夜晚欣賞浪漫洞爺彩燈隧道並享受溫泉。</p>
+          <p><strong>● 函館朝市 &amp; 五稜郭：</strong>感受海鮮市場氛圍，走訪五角星形城郭五稜郭城跡公園。</p>
+          <p><strong>● 大、小沼國定公園：</strong>視開放狀況安排三合一雪上活動（約 12 月下旬–3 月中旬開放；未開放則改前往女子修道院）。</p>
+          <p><strong>● 洞爺湖：</strong>散步湖畔雕刻公園，夜晚欣賞洞爺彩燈隧道（預定 2026/11/01–2027/4/27）與溫泉。</p>
         </div>
         <div class="meal-hotel-box">
-          <div>🍳 <strong>早餐：</strong>飯店內享用｜🥘 <strong>午餐：</strong>大沼和風海鮮鍋 或 陶板燒</div>
-          <div>🍽️ <strong>晚餐：</strong>飯店豪華總匯自助餐 或 日式迎賓會席料理</div>
-          <div>🏨 <strong>住宿：</strong></div>
-          <div style="padding-left:18px;">• <strong>A車：</strong>洞爺湖觀光飯店（TEL: 0142-75-2111）</div>
-          <div style="padding-left:18px;">• <strong>B車：</strong>湖畔亭飯店（TEL: 0142-75-2211）</div>
+          <div>🍳 <strong>早餐：</strong>飯店內享用｜🥘 <strong>午餐：</strong>大沼和風海鮮鍋 或 和風陶板燒料理 ¥2000</div>
+          <div>🍽️ <strong>晚餐：</strong>飯店內豪華總匯自助餐 或 日式迎賓會席料理</div>
+          <div>🏨 <strong>住宿：</strong>洞爺觀光溫泉景飯店（面湖，〒049-5721 北海道虻田郡洞爺湖町洞爺湖溫泉 33 番，TEL: 0142-75-2111）</div>
         </div>
       </div>
 
@@ -1028,19 +803,19 @@
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 4</span>
-          <span class="day-date">2026/12/21 (一)</span>
+          <span class="day-date">2027/1/11 (一)</span>
         </div>
         <div class="route-box">
-          免稅店 ➔ 小樽浪漫遊（小樽運河、北一硝子館、歐風蒸氣鐘、音樂盒堂、六花亭、北菓樓）➔ 路經時計台・舊道廳 ➔ 大通公園（札幌白色燈樹節）➔ 自由夜訪札幌
+          免稅店 ➔ 小樽市浪漫漫遊（小樽運河、北一硝子館、歐風蒸氣鐘、小樽音樂盒堂博物館、六花亭、北菓樓・小樽雪物語）➔ 市區觀光（路經時計台、舊道廳）➔ 大通公園 ➔ 自由夜訪札幌夜生活（札幌白色燈樹節）
         </div>
         <div class="spot-desc">
-          <p><strong>● 小樽運河與甜點名店：</strong>漫步石造倉庫群與青之運河燈飾，品嚐六花亭、北菓樓人氣甜點。</p>
-          <p><strong>● 札幌白色燈樹節：</strong>途經時計台與紅磚舊道廳，晚間於大通公園欣賞數十萬顆燈飾。</p>
+          <p><strong>● 小樽市浪漫遊：</strong>漫步小樽運河（小樽雪物語預定 2026/11/1–2027/01/31），走訪北一硝子館、音樂盒堂、六花亭與北菓樓。</p>
+          <p><strong>● 札幌白色燈樹節：</strong>途經時計台與舊道廳，於大通公園欣賞冬季燈飾（預定 2026/11/21–2027/03/14）。</p>
         </div>
         <div class="meal-hotel-box">
-          <div>🍳 <strong>早餐：</strong>飯店內享用｜🍣 <strong>午餐：</strong>小樽壽司料理</div>
-          <div>🦀 <strong>晚餐：</strong>難陀 NANDA 八大螃蟹＋和牛燒肉壽司自助無限暢飲</div>
-          <div>🏨 <strong>住宿：</strong>札幌 SMILE 微笑飯店（TEL: 011-251-7055）</div>
+          <div>🍳 <strong>早餐：</strong>飯店內享用｜🍣 <strong>午餐：</strong>小樽壽司 ¥2500</div>
+          <div>🦀 <strong>晚餐：</strong>難陀 NANDA 八大螃蟹＋燒肉、壽司、和牛、海鮮自助餐＋飲料無限供應 ¥11500</div>
+          <div>🏨 <strong>住宿：</strong>札幌 SMILE 微笑飯店（北海道札幌市中央區南 4 條西 4-13-1，TEL: 011-251-7055）</div>
         </div>
       </div>
 
@@ -1048,13 +823,13 @@
       <div class="card">
         <div class="day-header">
           <span class="day-badge">DAY 5</span>
-          <span class="day-date">2026/12/22 (二)</span>
+          <span class="day-date">2027/1/12 (二)</span>
         </div>
         <div class="route-box">
-          飯店早餐 ➔ 北海道新千歲空港 ➔ 桃園國際機場 ➔ 溫暖的家
+          三井 OUTLET PARK 札幌北廣島 ➔ 北海道（新千歲空港）➔ 桃園國際機場
         </div>
         <div class="spot-desc">
-          <p>整理滿滿戰利品前往新千歲機場辦理登機與退稅手續，搭乘豪華客機返回台灣。</p>
+          <p>前往北海道規模最大的三井 OUTLET 札幌北廣島做最後採購，隨後前往新千歲空港搭乘星宇航空返回台灣。</p>
         </div>
         <div class="meal-hotel-box">
           <div>🍳 <strong>早餐：</strong>飯店內享用｜🍜 <strong>午餐：</strong>敬請自理</div>
@@ -1066,451 +841,226 @@
     <!-- 分頁 4：日本旅遊注意事項 -->
     <section id="tab-notice" class="tab-page">
       <div class="card">
-        <div class="card-title">🌡️ 12/18～12/22 預估天氣與穿搭</div>
+        <div class="card-title">🌡️ 1/8～1/12 冬季氣候參考與穿搭</div>
         <div class="weather-grid">
           <div class="weather-card">
-            <div class="weather-city">⛄ 函館</div>
-            <div class="weather-temp">-3°C ～ 5°C</div>
-            <div class="weather-note">海風較大，可能有雪或雨夾雪</div>
+            <div class="weather-city">❄️ 札幌・小樽</div>
+            <div class="weather-temp">白天 1°C～2°C / 夜間 -4°C～-5°C</div>
+            <div class="weather-note">1 月均溫約 -3.1°C，留意路面結冰</div>
           </div>
           <div class="weather-card">
-            <div class="weather-city">❄️ 小樽</div>
-            <div class="weather-temp">-8°C ～ 6°C</div>
-            <div class="weather-note">易有陣雪，路面留意結冰</div>
-          </div>
-          <div class="weather-card">
-            <div class="weather-city">🌨️ 札幌</div>
-            <div class="weather-temp">-9°C ～ 4°C</div>
-            <div class="weather-note">冬季雪季，注意防滑保暖</div>
+            <div class="weather-city">⛄ 函館（道南）</div>
+            <div class="weather-temp">白天 2°C～3°C / 夜間 -3°C～-4°C</div>
+            <div class="weather-note">降雪量通常較道央道北少一些</div>
           </div>
         </div>
-        <p style="font-size:12.5px; color:#64748b; margin-bottom:10px;">
-          ※ 12/18～12/22 為預估氣溫與氣候參考範圍，實際天氣仍以出發前當日氣象為準。
-        </p>
         <div style="background:#f8fafc; border-radius:12px; padding:12px; font-size:15.5px;">
-          <p style="margin-bottom:6px;"><strong>🧥 洋蔥式三層穿搭（室內與車上暖氣強，務必好穿脫）：</strong></p>
-          <p>1. <strong>內層：</strong>發熱衣或排汗透氣長袖（避免流汗著涼）。</p>
-          <p>2. <strong>中層：</strong>刷毛衣、毛衣或輕羽絨背心。</p>
-          <p>3. <strong>外層：</strong>防風防水羽絨外套。</p>
-          <p style="margin-top:6px;"><strong>🧤 必備配件：</strong><strong>防水防滑雪靴</strong>（雪地易結冰滑倒）、毛帽（遮耳）、防風手套、圍巾、暖暖包。</p>
+          <p style="margin-bottom:6px;"><strong>🧥 洋蔥式三層穿搭（車上與室內皆有暖氣，建議好穿脫）：</strong></p>
+          <p>1. <strong>內層：</strong>排汗透氣長袖（保持乾爽）。</p>
+          <p>2. <strong>中層：</strong>保暖長袖（刷毛衣、毛衣、輕羽絨）。</p>
+          <p>3. <strong>外層：</strong>防風保暖外套（羽絨外套、防風防水外套）。</p>
+          <p style="margin-top:6px;"><strong>🧤 必備配件：</strong><strong>防水防滑保暖鞋靴</strong>、毛帽、手套、圍巾、暖暖包。</p>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">📌 日本旅遊 11 大貼心提醒</div>
-        <div class="notice-item"><span class="notice-num">1</span><div><strong>換匯與刷卡：</strong>日本信用卡普及，若需使用日幣現金請自行在台灣銀行提前換匯。</div></div>
-        <div class="notice-item"><span class="notice-num">2</span><div><strong>交通方向：</strong>日本為<strong>右駕</strong>（靠左行駛），過馬路請先看右再看左，留意來車方向。</div></div>
-        <div class="notice-item"><span class="notice-num">3</span><div><strong>環保備品：</strong>日本飯店響應環保，牙刷、牙膏、梳子等一次性備品請自行攜帶。</div></div>
-        <div class="notice-item"><span class="notice-num">4</span><div><strong>溫泉禮儀：</strong>溫泉飯店為<strong>大眾裸湯</strong>（不可穿泳衣），入池前須先洗淨身體；若有刺青請使用防水貼布遮擋。</div></div>
-        <div class="notice-item"><span class="notice-num">5</span><div><strong>室內空調：</strong>冬天日本室內及遊覽車皆開暖氣，建議採洋蔥式穿搭方便穿脫。</div></div>
-        <div class="notice-item"><span class="notice-num">6</span><div><strong>服務費：</strong>本行程團費<strong>已包含</strong>導遊與領隊服務費。</div></div>
-        <div class="notice-item"><span class="notice-num">7</span><div><strong>隨身垃圾袋：</strong>日本街頭公共垃圾桶極少，建議隨身攜帶小垃圾袋裝垃圾。</div></div>
-        <div class="notice-item"><span class="notice-num">8</span><div><strong>吸菸規定：</strong>日本菸害防制法嚴格限制吸菸區，請務必於指定吸菸區抽菸，菸頭絕不亂丟。</div></div>
-        <div class="notice-item"><span class="notice-num">9</span><div><strong>役男出境：</strong>若有尚未服役之役男，請務必於出發前上「內政部役政司網站」完成出境申請。</div></div>
-        <div class="notice-item"><span class="notice-num">10</span><div><strong>電壓插座：</strong>日本電壓為 <strong>100V</strong>（雙扁腳插座），手機、相機充電器皆可通用（吹風機等高功率電器請勿使用）。</div></div>
-        <div class="notice-item"><span class="notice-num">11</span><div><strong>飲用水提醒：</strong>日本水龍頭多為可生飲水，若會介意者請自行至超商購買礦泉水（<strong>遊覽車上不發礦泉水</strong>）。</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🆘 實用資訊與緊急聯絡</div>
-        <div class="info-row"><span class="info-label">日本時差</span><span class="info-val">比台灣快 1 小時</span></div>
-        <div class="info-row"><span class="info-label">入境申報</span><span class="info-val">備妥護照、回程機票與住宿資料</span></div>
-        <div class="info-row"><span class="info-label">緊急電話</span><span class="info-val">警察 110 ／ 救護火警 119</span></div>
-        <div class="info-row"><span class="info-label">JNTO 24H中文熱線</span><span class="info-val">050-3816-2787</span></div>
+        <div class="card-title">📌 日本旅遊實用提醒</div>
+        <div class="notice-item"><span class="notice-num">1</span><div><strong>現金申報：</strong>攜帶現金或支付工具合計超過日圓 100 萬元，須向日本海關申報。</div></div>
+        <div class="notice-item"><span class="notice-num">2</span><div><strong>旅遊文件：</strong>備妥護照、回程機票、住宿資料與行程，建議事先填寫 Visit Japan Web。</div></div>
+        <div class="notice-item"><span class="notice-num">3</span><div><strong>環保備品：</strong>部分飯店不主動提供一次性備品，建議自備牙刷、牙膏、梳子及個人用品。</div></div>
+        <div class="notice-item"><span class="notice-num">4</span><div><strong>電壓與插座：</strong>日本電壓 100V、北海道使用 50Hz，插座多為 A 型雙扁腳。</div></div>
+        <div class="notice-item"><span class="notice-num">5</span><div><strong>時差：</strong>日本比台灣快 1 小時。</div></div>
+        <div class="notice-item"><span class="notice-num">6</span><div><strong>小費與吸菸：</strong>日本多數場合不需支付小費；請遵守指定吸菸區與公共場所規定。</div></div>
+        <div class="notice-item"><span class="notice-num">7</span><div><strong>緊急聯絡：</strong>警察 110｜火災／救護車 119｜日本觀光緊急熱線 JNTO 050-3816-2787（24 小時）。</div></div>
       </div>
     </section>
 
-    <!-- 分頁 5：日本匯率即時換算 -->
+    <!-- 分頁 5：匯率換算器 -->
     <section id="tab-currency" class="tab-page">
       <div class="card">
-        <div class="card-title">💴 日幣 ⇄ 台幣 即時換算器</div>
-
+        <div class="card-title">💴 日圓 ⇄ 台幣 換算器</div>
         <div class="rate-control">
-          <div style="font-size:15px; font-weight:700; color:#334155; display:flex; justify-content:space-between;">
-            <span>目前設定匯率（1 日圓 = 台幣）</span>
-            <button onclick="resetRate()" style="background:none; border:none; color:#0284c7; font-weight:700; font-size:14px; cursor:pointer;">重設 0.2</button>
-          </div>
+          <div style="font-size:14.5px; font-weight:700; color:#334155;">自訂匯率（1 JPY = ? TWD）</div>
           <div class="rate-row">
-            <button class="rate-btn" onclick="adjustRate(-0.001)">-0.001</button>
-            <input type="number" id="rateInput" class="rate-input" value="0.2" step="0.001" oninput="onRateChange()" />
-            <button class="rate-btn" onclick="adjustRate(0.001)">+0.001</button>
+            <button class="rate-btn" onclick="stepRate(-0.005)">-0.005</button>
+            <input id="rateInput" class="rate-input" type="number" step="0.001" value="0.215" oninput="calcFromJpy()" />
+            <button class="rate-btn" onclick="stepRate(0.005)">+0.005</button>
           </div>
         </div>
 
         <div class="calc-group">
-          <div class="calc-label">
-            <span>🇯🇵 日幣金額 (JPY ¥)</span>
-            <button onclick="clearCalc()" style="background:none; border:none; color:#e11d48; font-weight:700; font-size:14px; cursor:pointer;">清除歸零</button>
-          </div>
-          <input type="number" id="jpyInput" class="calc-input" placeholder="輸入日幣金額，例如 5500" oninput="convertFromJpy()" />
+          <div class="calc-label"><span>🇯🇵 日圓 (JPY)</span><span>輸入金額</span></div>
+          <input id="jpyInput" class="calc-input" type="number" inputmode="decimal" placeholder="0" oninput="calcFromJpy()" />
           <div class="quick-chips">
-            <button class="chip-btn" onclick="setJpy(500)">¥500</button>
             <button class="chip-btn" onclick="setJpy(1000)">¥1,000</button>
-            <button class="chip-btn" onclick="setJpy(3000)">¥3,000</button>
-            <button class="chip-btn" onclick="setJpy(5500)">¥5,500 (退稅門檻)</button>
-            <button class="chip-btn" onclick="setJpy(10000)">¥10,000</button>
+            <button class="chip-btn" onclick="setJpy(2500)">¥2,500</button>
+            <button class="chip-btn" onclick="setJpy(5500)">¥5,500</button>
+            <button class="chip-btn" onclick="setJpy(11500)">¥11,500</button>
           </div>
         </div>
 
         <div class="calc-group" style="margin-bottom:0;">
-          <div class="calc-label">
-            <span>🇹🇼 折合台幣約 (TWD NT$)</span>
-          </div>
-          <input type="number" id="twdInput" class="calc-input" style="background:#f0f9ff; border-color:#7dd3fc; color:#0369a1;" placeholder="或直接輸入台幣反推日幣" oninput="convertFromTwd()" />
+          <div class="calc-label"><span>🇹🇼 台幣 (TWD)</span><span>估算金額</span></div>
+          <input id="twdInput" class="calc-input" type="number" inputmode="decimal" placeholder="0" oninput="calcFromTwd()" />
         </div>
       </div>
     </section>
 
-    <!-- 分頁 6：退稅流程 -->
+    <!-- 分頁 6：日本退稅須知 -->
     <section id="tab-tax" class="tab-page">
       <div class="card">
-        <div class="card-title">🛍️ 日本退稅新制（2026/11/1 起實施）</div>
-        <p style="font-size:15.5px; color:#334155; margin-bottom:10px;">
-          日本自 2026 年 11 月 1 日起實施新的退稅制度，購物時需先支付含稅價格，出境時完成海關確認後，再依照選擇的方式領取退稅款。以下整理幾個重要步驟，請大家留意！
+        <div class="card-title">🧾 日本退稅新制（2026/11/1 起）</div>
+        <p style="font-size:15px; color:#334155; margin-bottom:10px;">
+          在同一間參與退稅制度的免稅店、同一天內未稅消費滿 <strong>¥5,000 以上</strong>可申請退稅：
         </p>
-
-        <div style="margin:12px 0 8px;"><span class="section-tag tag-blue">🛍️ 一、購物退稅流程</span></div>
-
-        <div class="tax-step">
-          <div class="step-badge">1</div>
-          <div>
-            <strong style="font-size:16px;">結帳時出示護照</strong>
-            <p style="font-size:15px; color:#475569;">告知店員需要辦理退稅，並確認店家配合的退稅公司。</p>
-          </div>
+        <div class="info-row">
+          <span class="info-label">一般商品（稅率 10%）</span>
+          <span class="info-val">含稅需達 ¥5,500 以上</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">特定食品等（稅率 8%）</span>
+          <span class="info-val">含稅需達 ¥5,400 以上</span>
         </div>
 
+        <div class="tax-step" style="margin-top:12px;">
+          <div class="step-badge">1</div>
+          <div><strong>購物時出示護照：</strong>確認店家為「退稅（Refund）」制度參與店舖。</div>
+        </div>
         <div class="tax-step">
           <div class="step-badge">2</div>
-          <div>
-            <strong style="font-size:16px;">支付含稅價格</strong>
-            <p style="font-size:15px; color:#475569;">付款後記得領取購物單據，並保留上面的 QR Code。</p>
-          </div>
+          <div><strong>含稅付款與登錄：</strong>先含稅付款，並依店家指示完成退稅登錄。</div>
         </div>
-
         <div class="tax-step">
           <div class="step-badge">3</div>
-          <div>
-            <strong style="font-size:16px;">不必急著現場註冊會員！</strong>
-            <p style="font-size:15px; color:#475569; margin-bottom:6px;">
-              <strong>⚠️ 特別提醒：</strong>團體旅遊購物時間有限，請先把握時間購物，不需要在店內花時間註冊退稅會員。如果店員要協助教學或引導註冊，可以先不用急著操作，等回飯店後再處理即可。
-            </p>
-            <ul class="rule-list" style="font-size:14.5px;">
-              <li>・<strong>現金退稅：</strong>依合作機台規定，部分平台不需要註冊。</li>
-              <li>・<strong>信用卡退稅：</strong>可以回台灣後，再依照退稅公司指示登錄資料及信用卡。</li>
-            </ul>
-          </div>
+          <div><strong>出境前完成海關確認：</strong>購買日起 90 天內完成出境與海關確認（機場終端或 Visit Japan Web）。</div>
         </div>
-
-        <div class="tax-step">
+        <div class="tax-step" style="margin-bottom:0;">
           <div class="step-badge">4</div>
-          <div>
-            <strong style="font-size:16px;">抵達機場先完成海關確認</strong>
-            <p style="font-size:15px; color:#475569;">請在行李托運前，先至退稅審核機台辦理資格確認，商品可能需要提供海關查驗。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">💳 二、信用卡退稅</div>
-        <ul class="rule-list">
-          <li>・保留購物單據及 QR Code。</li>
-          <li>・回台灣後，掃描 QR Code 或依照退稅公司指示登錄資料。</li>
-          <li>・填寫信用卡資料。</li>
-          <li>・完成機場海關確認及平台登錄後，等待退款入帳。</li>
-          <li>・實際退款時間依各退稅公司規定為準。</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-title">💴 三、現金退稅</div>
-        <ul class="rule-list">
-          <li>・完成機場海關確認後。</li>
-          <li>・前往店家合作的現金退稅機台。</li>
-          <li>・依照機台指示操作，領取日圓現金。</li>
-        </ul>
-        <div class="warn-box">
-          ⚠️ 並非每台機器都支援所有退稅公司，請先確認店家使用的平台。
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">✈️ 四、新千歲機場退稅機台位置</div>
-        <p style="font-size:15px; font-weight:700; color:#334155; margin-bottom:8px;">國際線航廈 3F：</p>
-
-        <div class="loc-box">
-          <div class="loc-title">📍 退稅審核機台</div>
-          <div><strong>位置：</strong>安檢前・3F 出發口旁</div>
-          <div style="color:#0369a1; font-weight:700; margin-top:2px;">→ 先在這裡完成海關退稅資格確認。</div>
-        </div>
-
-        <div class="loc-box">
-          <div class="loc-title">📍 現金退稅機台 CASH JAPAN</div>
-          <div><strong>位置：</strong>安檢後・3F 69 號登機門旁</div>
-          <div style="color:#0369a1; font-weight:700; margin-top:2px;">→ 支援 J-TaxRefund、Global Blue、JPrefund。</div>
+          <div><strong>取得退款：</strong>由店家或退稅服務商退還消費稅。</div>
         </div>
 
         <div class="warn-box">
-          ⚠️ <strong>特別注意：</strong>退稅審核機台在安檢前，現金領取機台在安檢後，兩個位置不同，請不要跑錯！
+          <strong>⚠️ 制度重點提醒：</strong>自 2026/11/1 起已取消「一般商品／消耗品」分類與特殊包裝規定，但食品、飲料、化妝品等在日本期間<strong>不得拆封使用或食用</strong>；黃金、白金等貴金屬地金不適用退稅。
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📌 五、重要提醒</div>
-        <ul class="rule-list">
-          <li>✔️ 購物時記得攜帶護照。</li>
-          <li>✔️ 保留購物明細及 QR Code。</li>
-          <li>✔️ 不必在店內花時間註冊會員，回飯店或回台灣再處理。</li>
-          <li>✔️ 商品需保留，以便海關查驗。</li>
-          <li>✔️ 請務必先完成海關確認，再托運行李。</li>
-          <li>✔️ 現金退稅需確認店家合作的機台及退稅公司。</li>
-          <li>✔️ 建議提早抵達機場，預留退稅及登機時間。</li>
-        </ul>
-        <p style="font-size:15.5px; font-weight:700; color:#0f172a; margin-top:10px;">
-          最重要的是：購物時間有限，先買好、逛好，不用急著在店內註冊！ 😊
-        </p>
-        <p style="font-size:15.5px; font-weight:700; color:#e11d48; margin-top:6px;">
-          祝大家購物愉快、旅途順心！❤️
-        </p>
       </div>
     </section>
   </div>
 
-  <!-- 底部 6 大可愛圖示分頁導覽列 -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('tab-flight', this)">
+  <!-- 底部固定分頁選單 -->
+  <nav class="bottom-nav" aria-label="主導覽">
+    <button class="nav-item active" onclick="switchTab('flight', this)">
       <span class="nav-icon">✈️</span>
       <span class="nav-text">航班集合</span>
     </button>
-    <button class="nav-item" onclick="switchTab('tab-baggage', this)">
+    <button class="nav-item" onclick="switchTab('baggage', this)">
       <span class="nav-icon">🧳</span>
       <span class="nav-text">行李打包</span>
     </button>
-    <button class="nav-item" onclick="switchTab('tab-itinerary', this)">
-      <span class="nav-icon">⛄</span>
+    <button class="nav-item" onclick="switchTab('itinerary', this)">
+      <span class="nav-icon">🗓️</span>
       <span class="nav-text">每日行程</span>
     </button>
-    <button class="nav-item" onclick="switchTab('tab-notice', this)">
-      <span class="nav-icon">💡</span>
+    <button class="nav-item" onclick="switchTab('notice', this)">
+      <span class="nav-icon">🌡️</span>
       <span class="nav-text">注意事項</span>
     </button>
-    <button class="nav-item" onclick="switchTab('tab-currency', this)">
+    <button class="nav-item" onclick="switchTab('currency', this)">
       <span class="nav-icon">💴</span>
       <span class="nav-text">匯率換算</span>
     </button>
-    <button class="nav-item" onclick="switchTab('tab-tax', this)">
-      <span class="nav-icon">🛍️</span>
-      <span class="nav-text">退稅流程</span>
+    <button class="nav-item" onclick="switchTab('tax', this)">
+      <span class="nav-icon">🧾</span>
+      <span class="nav-text">退稅須知</span>
     </button>
   </nav>
 
   <script>
-    // 1. 分頁切換
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btnEl.classList.add('active');
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-page').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach((el) => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. 華航 / 星宇切換
-    function switchAirline(code, btnEl) {
-      document.querySelectorAll('.airline-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.flight-panel').forEach(p => p.classList.remove('active'));
-      btnEl.classList.add('active');
-      document.getElementById('panel-' + code).classList.add('active');
-    }
-
-    // 3. 匯率即時換算器（預設 1:0.2，支援本機儲存）
-    const rateInput = document.getElementById('rateInput');
-    const jpyInput = document.getElementById('jpyInput');
-    const twdInput = document.getElementById('twdInput');
-
-    const savedRate = localStorage.getItem('hokkaido_jpy_rate');
-    if (savedRate && !isNaN(parseFloat(savedRate))) {
-      rateInput.value = savedRate;
-    }
-
     function getRate() {
-      const r = parseFloat(rateInput.value);
-      return (!isNaN(r) && r > 0) ? r : 0.2;
+      const r = parseFloat(document.getElementById('rateInput').value);
+      return Number.isFinite(r) && r > 0 ? r : 0.215;
     }
 
-    function onRateChange() {
-      localStorage.setItem('hokkaido_jpy_rate', rateInput.value);
-      if (jpyInput.value !== '') {
-        convertFromJpy();
-      } else if (twdInput.value !== '') {
-        convertFromTwd();
-      }
+    function stepRate(delta) {
+      const input = document.getElementById('rateInput');
+      const next = Math.max(0.01, +(getRate() + delta).toFixed(3));
+      input.value = next;
+      calcFromJpy();
     }
 
-    function adjustRate(delta) {
-      let next = Math.round((getRate() + delta) * 10000) / 10000;
-      if (next <= 0.001) next = 0.001;
-      rateInput.value = next;
-      onRateChange();
+    function setJpy(val) {
+      document.getElementById('jpyInput').value = val;
+      calcFromJpy();
     }
 
-    function resetRate() {
-      rateInput.value = 0.2;
-      onRateChange();
-    }
-
-    function convertFromJpy() {
-      const jpy = parseFloat(jpyInput.value);
-      if (isNaN(jpy)) {
-        twdInput.value = '';
+    function calcFromJpy() {
+      const jpy = parseFloat(document.getElementById('jpyInput').value);
+      const twdEl = document.getElementById('twdInput');
+      if (!Number.isFinite(jpy)) {
+        twdEl.value = '';
         return;
       }
-      twdInput.value = Math.round(jpy * getRate());
+      twdEl.value = Math.round(jpy * getRate());
     }
 
-    function convertFromTwd() {
-      const twd = parseFloat(twdInput.value);
-      if (isNaN(twd)) {
-        jpyInput.value = '';
+    function calcFromTwd() {
+      const twd = parseFloat(document.getElementById('twdInput').value);
+      const jpyEl = document.getElementById('jpyInput');
+      if (!Number.isFinite(twd)) {
+        jpyEl.value = '';
         return;
       }
-      jpyInput.value = Math.round(twd / getRate());
+      jpyEl.value = Math.round(twd / getRate());
     }
 
-    function setJpy(amount) {
-      jpyInput.value = amount;
-      convertFromJpy();
-    }
-
-    function clearCalc() {
-      jpyInput.value = '';
-      twdInput.value = '';
-    }
-
-    // 4. 互動飄雪畫布 + 星光點綴
+    // 飄雪特效
     const canvas = document.getElementById('snowCanvas');
     const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
+    let flakes = [];
 
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const snowflakes = [];
-    const stars = [];
-    const sparkles = [];
-    const SNOW_COUNT = 65;
-    const STAR_COUNT = 35;
-
-    for (let i = 0; i < STAR_COUNT; i++) {
-      stars.push({
-        x: Math.random() * width,
-        y: Math.random() * (height * 0.55),
-        r: Math.random() * 1.5 + 0.5,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.03 + 0.01
-      });
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 14000));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 3,
+        speedY: 0.6 + Math.random() * 1.4,
+        drift: (Math.random() - 0.5) * 0.7,
+        alpha: 0.4 + Math.random() * 0.5
+      }));
     }
 
-    for (let i = 0; i < SNOW_COUNT; i++) {
-      snowflakes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 3.2 + 1.4,
-        vy: Math.random() * 1.1 + 0.45,
-        vx: (Math.random() - 0.5) * 0.5,
-        opacity: Math.random() * 0.6 + 0.35
-      });
-    }
-
-    let windX = 0;
-    let lastTouchX = null;
-
-    function addSparkles(x, y) {
-      for (let i = 0; i < 8; i++) {
-        const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.3;
-        const speed = Math.random() * 2.2 + 0.8;
-        sparkles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1
-        });
-      }
-    }
-
-    window.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 0) {
-        lastTouchX = e.touches[0].clientX;
-        addSparkles(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0 && lastTouchX !== null) {
-        const dx = e.touches[0].clientX - lastTouchX;
-        windX = Math.max(-3.5, Math.min(3.5, dx * 0.12));
-        lastTouchX = e.touches[0].clientX;
-      }
-    }, { passive: true });
-
-    window.addEventListener('click', (e) => {
-      addSparkles(e.clientX, e.clientY);
-    });
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      // 繪製閃爍繁星
-      for (const s of stars) {
-        s.phase += s.speed;
-        const alpha = 0.25 + (Math.sin(s.phase) + 1) * 0.35;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.fill();
-      }
-
-      // 繪製飄雪
-      windX *= 0.96;
-      for (const f of snowflakes) {
-        f.y += f.vy;
-        f.x += f.vx + windX;
-
-        if (f.y > height + 5) {
-          f.y = -5;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 5) f.x = -5;
-        if (f.x < -5) f.x = width + 5;
-
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
         ctx.fill();
-      }
-
-      // 點擊雪花微光
-      for (let i = sparkles.length - 1; i >= 0; i--) {
-        const sp = sparkles[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life -= 0.035;
-        if (sp.life <= 0) {
-          sparkles.splice(i, 1);
-          continue;
+        f.y += f.speedY;
+        f.x += f.drift;
+        if (f.y > canvas.height) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
         }
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 2.2 * sp.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(186, 230, 253, ${sp.life})`;
-        ctx.fill();
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
       }
-
-      requestAnimationFrame(animate);
+      requestAnimationFrame(drawSnow);
     }
 
-    animate();
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+    drawSnow();
   </script>
 </body>
 </html>
